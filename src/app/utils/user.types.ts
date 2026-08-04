@@ -1,5 +1,3 @@
-
-
 export type UserRole = "contributor" | "maintainer";
 
 export interface User {

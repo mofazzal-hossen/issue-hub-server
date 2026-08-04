@@ -8,7 +8,8 @@ dotenv.config({
 
 const config ={
      port: env.PORT as string,
-     database_url:env.DB_URL as string
+     database_url:env.DB_URL as string,
+     node_env: env.NODE_ENV as string,
 }
 
 export default config
