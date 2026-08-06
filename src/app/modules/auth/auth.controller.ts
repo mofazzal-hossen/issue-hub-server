@@ -26,13 +26,27 @@ export const signup = async (
   }
 };
 
+
+// login part 
+
 export const login = async (
   req: Request,
   res: Response,
   next: NextFunction
 ): Promise<void> => {
   try {
-    // Part 3-এ implement করব
+    const result =
+      await AuthService.login(req.body);
+
+    sendResponse(
+      res,
+      StatusCodes.OK,
+      {
+        success: true,
+        message: "Login successful",
+        data: result,
+      }
+    );
   } catch (error) {
     next(error);
   }
