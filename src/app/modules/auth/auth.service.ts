@@ -1,16 +1,15 @@
-// import bcrypt from "bcrypt";
-// import { sql } from "../../../db/db";
-
+import type { SafeUser } from "../../utils/user.types";
 import bcrypt from "bcryptjs";
 import { sql } from "../../../db";
 import type { SignupPayload } from "./auth.interface";
 
 const SALT_ROUNDS = 10;
 
-export const signup = async (payload: SignupPayload) => {
+export const signup = async (
+  payload: SignupPayload
+): Promise<SafeUser> => {
   const { name, email, password, role } = payload;
 
-  // 1. Check email already exists
   const existingUser = await sql`
     SELECT id
     FROM users
@@ -21,10 +20,8 @@ export const signup = async (payload: SignupPayload) => {
     throw new Error("Email already exists");
   }
 
-  // 2. Hash password
   const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
 
-  // 3. Insert user
   const result = await sql`
     INSERT INTO users (
       name,
@@ -47,6 +44,11 @@ export const signup = async (payload: SignupPayload) => {
       updated_at;
   `;
 
-  // 4. Return created user
-  return result[0];
+  const user = result[0] as SafeUser | undefined;
+
+  if (!user) {
+    throw new Error("User creation failed");
+  }
+
+  return user;
 };
