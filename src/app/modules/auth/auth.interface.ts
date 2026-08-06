@@ -19,3 +19,16 @@ export interface JwtPayload {
   name: string;
   role: UserRole;
 }
+
+export interface SafeUser {
+  id: number;
+  name: string;
+  email: string;
+  role: UserRole;
+  created_at: Date;
+  updated_at: Date;
+}
+export interface LoginResponse {
+  token: string;
+  user: SafeUser;
+}
