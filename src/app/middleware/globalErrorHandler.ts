@@ -1,7 +1,4 @@
 
-
-
-
 import type { NextFunction, Request, Response } from "express";
 // import config from "../config";
 import config from '../../config/index';
@@ -15,3 +12,7 @@ export const globalErrorHandler = (err:unknown,req:Request, res:Response, next:N
         stack: config.node_env === "development" && err instanceof Error? err.stack: undefined
     })
 }
+
+
+
+
