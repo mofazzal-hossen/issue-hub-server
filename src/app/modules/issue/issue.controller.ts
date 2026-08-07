@@ -10,6 +10,28 @@ export const createIssue = async (
   req: Request,
   res: Response,
   next: NextFunction
-): Promise<void> => {
+): Promise<void> => {};
 
-};
+export const getAllIssues = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {};
+
+export const getSingleIssue = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {};
+
+export const updateIssue = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {};
+
+export const deleteIssue = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {};
