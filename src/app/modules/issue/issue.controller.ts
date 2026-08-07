@@ -5,12 +5,41 @@ import type {
   Response,
   NextFunction,
 } from "express";
+import { sendResponse } from "../../utils/sendResponse";
+import { StatusCodes } from "http-status-codes";
+import * as IssueService from "./issue.service";
 
 export const createIssue = async (
   req: Request,
   res: Response,
   next: NextFunction
-): Promise<void> => {};
+): Promise<void> => {
+     try {
+
+    const reporterId = req.user!.id;
+
+    const result =
+      await IssueService.createIssue(
+        req.body,
+        reporterId
+      );
+
+    sendResponse(
+      res,
+      StatusCodes.CREATED,
+      {
+        success: true,
+        message: "Issue created successfully",
+        data: result,
+      }
+    );
+
+  } catch (error) {
+
+    next(error);
+
+  }
+};
 
 export const getAllIssues = async (
   req: Request,
